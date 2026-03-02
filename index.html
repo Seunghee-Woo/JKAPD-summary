@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JKAPD 논문 요약 — 소아치과학회지</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-soft: #3d3d5c;
+    --ink-muted: #7a7a99;
+    --paper: #f8f6f1;
+    --paper-warm: #f0ede5;
+    --accent: #c9613a;
+    --accent-soft: #e8a989;
+    --accent-pale: #f5e8e1;
+    --teal: #2d7a6e;
+    --teal-pale: #e0f0ee;
+    --gold: #b8962e;
+    --gold-pale: #f5efd6;
+    --divider: #d8d3c8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 0 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.03) 60px,
+      rgba(255,255,255,0.03) 61px
+    );
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+  }
+  .journal-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .journal-label::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--accent-soft);
+  }
+  header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  header h1 span {
+    color: var(--accent-soft);
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(248,246,241,0.5);
+    font-weight: 300;
+    margin-top: 6px;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    background: var(--paper-warm);
+    border-bottom: 1px solid var(--divider);
+    padding: 14px 40px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+  .filter-label {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .filter-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--divider);
+    background: transparent;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .search-box {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+  .search-box input {
+    border: none;
+    outline: none;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink);
+    background: transparent;
+    width: 160px;
+  }
+  .search-box input::placeholder { color: var(--ink-muted); }
+  .search-icon { color: var(--ink-muted); font-size: 13px; }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* ── YEAR GROUP ── */
+  .year-group { margin-bottom: 56px; }
+  .year-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .year-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -1px;
+  }
+  .year-line {
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+  }
+  .year-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* ── VOLUME GROUP ── */
+  .volume-group { margin-bottom: 40px; }
+  .volume-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .volume-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    background: var(--accent-pale);
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .volume-date {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 300;
+  }
+
+  /* ── PAPER CARD ── */
+  .paper-card {
+    background: white;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .paper-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--divider);
+    transition: background 0.2s;
+  }
+  .paper-card:hover {
+    box-shadow: 0 4px 24px rgba(26,26,46,0.08);
+    border-color: #c8c3b8;
+  }
+  .paper-card:hover::before {
+    background: var(--accent);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .paper-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .type-review { background: var(--teal-pale); color: var(--teal); }
+  .type-original { background: var(--gold-pale); color: var(--gold); }
+  .type-case { background: var(--accent-pale); color: var(--accent); }
+
+  .paper-pages {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .paper-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .paper-authors {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+    font-weight: 300;
+  }
+
+  /* ── SUMMARY SECTIONS ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media(max-width:600px) { .summary-grid { grid-template-columns: 1fr; } }
+
+  .summary-block {
+    background: var(--paper);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .summary-block.wide {
+    grid-column: 1 / -1;
+  }
+  .block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .block-label .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .block-label .dot.teal { background: var(--teal); }
+  .block-label .dot.gold { background: var(--gold); }
+  .block-label .dot.ink { background: var(--ink); }
+
+  .block-content {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── CLINICAL POINTS ── */
+  .clinical-points {
+    background: var(--accent-pale);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .clinical-points .block-label { margin-bottom: 10px; }
+  .point-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .point-list li {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 400;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .point-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* ── CARD FOOTER ── */
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--paper-warm);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .keyword {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    background: var(--paper-warm);
+    border: 1px solid var(--divider);
+    padding: 2px 9px;
+    border-radius: 12px;
+  }
+  .doi-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .doi-link:hover { color: var(--accent); }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-muted);
+    display: none;
+  }
+  .empty-state.visible { display: block; }
+  .empty-state p { font-size: 14px; margin-top: 12px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 1px;
+    border-top: 1px solid var(--divider);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .paper-card {
+    animation: fadeUp 0.4s ease both;
+  }
+  .paper-card:nth-child(1) { animation-delay: 0.05s; }
+  .paper-card:nth-child(2) { animation-delay: 0.10s; }
+  .paper-card:nth-child(3) { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="journal-label">Korean Academy of Pediatric Dentistry</div>
+    <h1>JKAPD <span>논문 요약</span></h1>
+    <p class="header-sub">Journal of the Korean Academy of Pediatric Dentistry — 개인 학습 아카이브</p>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <span class="filter-label">필터</span>
+  <button class="filter-btn active" onclick="filterCards('all', this)">전체</button>
+  <button class="filter-btn" onclick="filterCards('review', this)">종설</button>
+  <button class="filter-btn" onclick="filterCards('original', this)">원저</button>
+  <button class="filter-btn" onclick="filterCards('case', this)">증례</button>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="키워드 검색..." oninput="searchCards(this.value)" id="searchInput">
+  </div>
+</div>
+
+<main id="mainContent">
+
+  <!-- ══ 2026 ══ -->
+  <div class="year-group" data-year="2026">
+    <div class="year-heading">
+      <span class="year-badge">2026</span>
+      <div class="year-line"></div>
+      <span class="year-count">1 articles</span>
+    </div>
+
+    <!-- Vol 53, No.1 -->
+    <div class="volume-group">
+      <div class="volume-header">
+        <span class="volume-tag">Vol. 53 · No. 1</span>
+        <span class="volume-date">2026년 2월호</span>
+      </div>
+
+      <!-- PAPER 1 -->
+      <div class="paper-card" data-type="review" data-keywords="공유의사결정 행동조절 마취 진정 예방치료">
+        <div class="card-top">
+          <span class="paper-type type-review">종설</span>
+          <span class="paper-pages">pp. 1–10</span>
+        </div>
+        <div class="paper-title">소아치과에서의 공유의사결정(SDM): 적용과 과제</div>
+        <div class="paper-authors">Soyeon Bak · 서울아산병원 소아치과</div>
+
+        <div class="summary-grid">
+          <div class="summary-block">
+            <div class="block-label"><span class="dot"></span>연구 목적</div>
+            <div class="block-content">
+              SDM의 개념·주요 모델을 정리하고, 소아치과 임상에서의 적용 방법과 국내외 현황을 분석. 한국 소아치과에서 SDM 도입을 가로막는 장벽을 진단하고 실천 전략을 제시.
+            </div>
+          </div>
+          <div class="summary-block">
+            <div class="block-label"><span class="dot teal"></span>주요 모델</div>
+            <div class="block-content">
+              <b>Three-Talk Model</b>: Team Talk → Option Talk → Decision Talk 3단계 협의 구조.<br>
+              <b>SHARE 접근법</b>: 참여 유도 → 선택지 탐색 → 가치 확인 → 함께 결정 → 사후 평가의 5단계.
+            </div>
+          </div>
+          <div class="summary-block wide">
+            <div class="block-label"><span class="dot gold"></span>소아치과 적용 영역</div>
+            <div class="block-content">
+              ① <b>행동조절·진정·전신마취</b> — 부모가 중요시하는 요소: 부작용 위험↓, 비침습적 투여경로, 비용, 짧은 회복시간. SDM 적용 시 SDF 선택 28%, 국소마취 하 수복 35%, 전신마취 37% 분포(단면연구).<br>
+              ② <b>교정치료</b> — 조기치료 vs 관찰 대기, 브래킷 vs 투명교정 vs 가철식 장치 결정에 환자·보호자 선호 필수 반영.<br>
+              ③ <b>예방 및 일반 치료계획</b> — 불소·실란트 시행 여부, 우식 즉시 치료 vs 경과 관찰, 수복재료 선택(레진·크라운·발치) 등.
+            </div>
+          </div>
+          <div class="summary-block wide">
+            <div class="block-label"><span class="dot ink"></span>국내 SDM 현황 및 장벽</div>
+            <div class="block-content">
+              한국은 SDM 연구·도구 개발 초기 단계. 주요 장벽: ① 상담 시간·비용 부족, ② 치과의사의 SDM 역량 부족(교육과정 부재), ③ 문화적 요인(권위주의적 신뢰 vs 인터넷 정보로 무장한 젊은 부모), ④ 한국어 의사결정 보조도구(decision aid) 거의 없음, ⑤ SDM 효과 인식 부족.
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-points">
+          <div class="block-label"><span class="dot"></span>임상 적용 포인트</div>
+          <ul class="point-list">
+            <li>전신마취 치료 시 술 전 포괄적 동의 과정 표준화 — 술 중 추가 처치 시나리오 미리 공유</li>
+            <li>교정 상담 시 decision booklet·시각자료 활용, 환자(청소년) 본인의 의사 직접 청취</li>
+            <li>불소·실란트 거부 부모에게는 대안 예방 계획(식이조절·빈번한 관찰) 함께 수립</li>
+            <li>SDM은 "책임 전가"가 아니라 분쟁↓·신뢰↑·치료 순응도↑를 가져옴 — 근거 기반 설득 자료로 활용 가능</li>
+            <li>한국소아치과학회 차원의 표준 SDM 가이드라인·설명자료 개발 필요 (저자 제언)</li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <div class="keyword-list">
+            <span class="keyword">공유의사결정</span>
+            <span class="keyword">환자중심진료</span>
+            <span class="keyword">행동조절</span>
+            <span class="keyword">전신마취</span>
+            <span class="keyword">SDM</span>
+          </div>
+          <a href="https://doi.org/10.5933/JKAPD.2026.53.1.1" target="_blank" class="doi-link">DOI →</a>
+        </div>
+      </div>
+      <!-- /PAPER 1 -->
+
+    </div>
+    <!-- /Volume group -->
+  </div>
+  <!-- /2026 -->
+
+  <div class="empty-state" id="emptyState">
+    <div style="font-size:32px">📄</div>
+    <p>검색 결과가 없습니다.</p>
+  </div>
+
+</main>
+
+<footer>
+  JKAPD Personal Archive · 업데이트: 2026.03 · 개인 학습용
+</footer>
+
+<script>
+  function filterCards(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.paper-card').forEach(card => {
+      if (type === 'all' || card.dataset.type === type) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    checkEmpty();
+  }
+
+  function searchCards(query) {
+    const q = query.toLowerCase().trim();
+    document.querySelectorAll('.paper-card').forEach(card => {
+      const text = card.innerText.toLowerCase() + ' ' + (card.dataset.keywords || '');
+      card.style.display = (!q || text.includes(q)) ? '' : 'none';
+    });
+    checkEmpty();
+  }
+
+  function checkEmpty() {
+    const visible = [...document.querySelectorAll('.paper-card')].some(c => c.style.display !== 'none');
+    document.getElementById('emptyState').classList.toggle('visible', !visible);
+  }
+</script>
+</body>
+</html>
